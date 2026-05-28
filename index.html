@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dijkstra's Pathfinding Visualizer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <div class="brand">
+
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+
+                </svg>
+            </div>
+
+            <div class="brand-text">
+                <h1>Dijkstra's Pathfinding Visualizer</h1>
+                <span class="subtitle">
+                    DSA College Project
+                </span>
+            </div>
+
+        </div>
+
+        <div class="student-badge">
+
+            <div class="badge-ring"></div>
+
+            <div class="badge-content">
+                <span class="label">SUBMITTED BY</span>
+                <span class="student-name">Manavi K A</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- WORKSPACE -->
+    <div class="workspace">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- CONTROLS -->
+            <section class="panel-card">
+
+                <h2 class="card-title">
+                    Controls
+                </h2>
+
+                <!-- BRUSHES -->
+                <div class="control-group">
+
+                    <div class="group-label">
+                        Grid Brushes
+                    </div>
+
+                    <div class="brush-selector-grid">
+
+                        <button id="btn-brush-start"
+                                class="brush-btn active">
+
+                            <span class="brush-color start-preview">
+                                S
+                            </span>
+
+                            Start Node
+
+                        </button>
+
+                        <button id="btn-brush-target"
+                                class="brush-btn">
+
+                            <span class="brush-color target-preview">
+                                T
+                            </span>
+
+                            Target Node
+
+                        </button>
+
+                        <button id="btn-brush-wall"
+                                class="brush-btn">
+
+                            <span class="brush-color wall-preview"></span>
+
+                            Draw Walls
+
+                        </button>
+
+                        <button id="btn-brush-weight"
+                                class="brush-btn">
+
+                            <span class="brush-color weight-preview">
+                                $
+                            </span>
+
+                            Weight Node
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SPEED -->
+                <div class="control-group">
+
+                    <div class="group-label">
+                        <span>Visualization Speed</span>
+                        <span id="speed-display"
+                              class="highlight">
+                            Fast
+                        </span>
+                    </div>
+
+                    <input type="range"
+                           id="speed-slider"
+                           min="1"
+                           max="4"
+                           value="3">
+
+                </div>
+
+
+                <!-- RANDOM -->
+                <div class="control-group">
+
+                    <div class="group-label">
+                        <span>Wall Density</span>
+                        <span id="density-display"
+                              class="highlight">
+                            30%
+                        </span>
+                    </div>
+
+                    <input type="range"
+                           id="wall-density-slider"
+                           min="10"
+                           max="50"
+                           value="30">
+
+                    <div class="maze-actions-grid-three">
+
+                        <button id="btn-gen-random"
+                                class="btn btn-secondary">
+                            Random
+                        </button>
+
+                        <button id="btn-gen-recursive"
+                                class="btn btn-secondary full-width">
+                            Recursive Maze
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRESETS -->
+                <div class="control-group">
+
+                    <div class="group-label">
+                        Presets
+                    </div>
+
+                    <div class="presets-container">
+
+                        <div class="preset-row">
+
+                            <span class="preset-label">
+                                Slot 1
+                            </span>
+
+                            <div class="preset-actions">
+
+                                <button id="btn-save-slot-1"
+                                        class="btn btn-secondary btn-small">
+                                    Save
+                                </button>
+
+                                <button id="btn-load-slot-1"
+                                        class="btn btn-secondary btn-small">
+                                    Load
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="preset-row">
+
+                            <span class="preset-label">
+                                Slot 2
+                            </span>
+
+                            <div class="preset-actions">
+
+                                <button id="btn-save-slot-2"
+                                        class="btn btn-secondary btn-small">
+                                    Save
+                                </button>
+
+                                <button id="btn-load-slot-2"
+                                        class="btn btn-secondary btn-small">
+                                    Load
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+                <div class="actions-grid">
+
+                    <button id="btn-clear-all"
+                            class="btn btn-secondary">
+                        Reset Grid
+                    </button>
+
+                    <button id="btn-clear-path-only"
+                            class="btn btn-secondary">
+                        Clear Path
+                    </button>
+
+                    <button id="btn-clear-walls-only"
+                            class="btn btn-secondary">
+                        Clear Walls
+                    </button>
+
+                    <button id="btn-clear-weights-only"
+                            class="btn btn-secondary">
+                        Clear Weights
+                    </button>
+
+                    <button id="btn-visualize"
+                            class="btn btn-primary full-width">
+
+                        Run Dijkstra
+
+                        <span class="btn-glow"></span>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- STATS -->
+            <section class="panel-card stats-card">
+
+                <h2 class="card-title">
+                    Statistics
+                </h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-box">
+                        <span class="stat-label">
+                            Path Length
+                        </span>
+
+                        <span id="stat-path-length"
+                              class="stat-value">
+                            -
+                        </span>
+                    </div>
+
+                    <div class="stat-box">
+                        <span class="stat-label">
+                            Visited Nodes
+                        </span>
+
+                        <span id="stat-visited-nodes"
+                              class="stat-value">
+                            -
+                        </span>
+                    </div>
+
+                    <div class="stat-box">
+                        <span class="stat-label">
+                            Time
+                        </span>
+
+                        <span id="stat-time"
+                              class="stat-value">
+                            -
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+
+        <!-- MAIN GRID -->
+        <main class="grid-canvas-container">
+
+            <div class="canvas-header">
+
+                <div class="canvas-tip">
+                    Draw walls, weights, and drag Start/Target nodes.
+                </div>
+
+            </div>
+
+            <div class="grid-card">
+
+                <div id="grid"
+                     class="grid-board">
+                </div>
+
+            </div>
+
+
+            <!-- GRAPH CONSOLE -->
+            <section class="panel-card live-graph-card">
+
+                <h2 class="card-title">
+                    Live Graph Console
+                </h2>
+
+                <div id="live-graph-console"
+                     class="graph-console-body">
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
